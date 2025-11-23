@@ -1,0 +1,77 @@
+<div class="container-fluid">
+    <div class="row">
+        @if(isSideBarOpen){
+            <div class="col-lg-2 text-light bg-success d-flex flex-column p-3 shadow" style="min-height: 100vh;">
+                <h5 class="text-light text-center fw-bolder mb-4"><i class="fa-solid fa-graduation-cap"></i> T-T-Admin</h5>
+                <a routerLink="/admin" style="text-decoration: none;" class="sidebar-link text-warning fw-bolder mb-4">Dashboard</a>
+                <a routerLink="/admin/recipe/add" style="text-decoration: none;" class="sidebar-link text-warning fw-bolder mb-4">Manage Recipe</a>
+                <a routerLink="/admin/all-recipes" style="text-decoration: none;" class="sidebar-link text-warning fw-bolder mb-4">Recipe-List</a>
+                <a routerLink="/admin/all-requests" style="text-decoration: none;" class="sidebar-link text-warning fw-bolder mb-4">Request</a>
+                <a routerLink="/admin/all-downloads" style="text-decoration: none;" class="sidebar-link text-warning fw-bolder mb-4">Downloads</a>
+                <a routerLink="/admin/all-users" style="text-decoration: none;" class="sidebar-link text-warning fw-bolder mb-4">Users</a>
+                <button (click)="logout()" class="btn btn-warning mb-4">Logout</button>
+            </div>
+        }
+        <div class="col">
+            <h1 class="text-center text-success fw-bolder">Welcome Admin</h1>
+            <!-- navbar -->
+             <div class="d-flex justify-content-between p-3 rounded text-light bg-warning">
+                <h3><button class="btn" (click)="menuBtnClicked()"><i class="fa-solid fa-bars fa-2x text-light"></i></button>Admin Dashboard</h3>
+                <div class="dropdown mt-2">
+                    <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                        <i class="fa-solid fa-user text-light"></i>
+                    </button>
+                    <ul class="dropdown-menu">
+                        <li><button (click)="logout()" class="btn fw-bolder"><i class="fa-solid fa-right-from-bracket"></i> Logout</button></li>
+                    </ul>
+                </div>
+             </div>
+             <!-- metric -->
+            <div class="d-flex justify-content-evenly mt-5">
+                <div class="d-flex align-items-center p-3 rounded bg-info text-light">
+                    <i class="fa-solid fa-users mx-3 fa-3x"></i>
+                    <div>
+                        <h3>Users</h3>
+                        <h2>{{userCount}}</h2>
+                    </div>
+                </div>
+                <div class="d-flex align-items-center p-3 rounded bg-danger text-light">
+                    <i class="fa-solid fa-bowl-food mx-3 fa-3x"></i>
+                    <div>
+                        <h3>Recipes</h3>
+                        <h2>{{recipeCount}}</h2>
+                    </div>
+                </div>
+                <div class="d-flex align-items-center p-3 rounded bg-primary text-light">
+                    <i class="fa-solid fa-download mx-3 fa-3x"></i>
+                    <div>
+                        <h3>Downloads</h3>
+                        <h2>{{downloadCount}}</h2>
+                    </div>
+                </div>
+
+                <div class="d-flex align-items-center p-3 rounded bg-secondary text-light">
+                    <i class="fa-solid fa-message mx-3 fa-3x"></i>
+                    <div>
+                        <h3>Notification</h3>
+                        <h6>You have <a routerLink="/admin/all-requests" class="text-danger">{{requestCount}}</a> new requests</h6>
+                    </div>
+                </div>
+            </div>
+             <div class="row mt-5 me-2">
+                <!-- chart -->
+                <div class="col-lg-4">
+                    <!-- <highcharts-chart [Highcharts]="Highcharts" [options]="chartOptions" style="width: 100%; height: 400px; display: block;"></highcharts-chart> -->
+                </div>
+                <!-- calender -->
+                <div class="col-lg-4">
+                    <mat-card class="demo-inline-calendar-card">
+                        <mat-calendar [(selected)]="selected"></mat-calendar>
+                    </mat-card>
+                </div>
+                <div class="col-lg-4"></div>
+             </div>
+
+        </div>
+    </div>
+</div>

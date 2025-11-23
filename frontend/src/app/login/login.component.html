@@ -1,0 +1,28 @@
+<div style="height: 100vh;" class="container d-flex justify-content-center align-items-center flex-column">
+    <div>
+        <h1>Login</h1>
+        <p>Explore 100+ recipes in your hand</p>
+    </div>
+    <div style="width: 400px;" class="shadow border rounded p-5 mt-5">
+        <div class="mb-3 text-center">
+            <h3><i class="fa-solid fa-utensils fa-flip-horizontal me-2 fs-2"></i>Recipe-World</h3>
+        </div>
+        <form [formGroup]="loginForm" (ngSubmit)="login()">
+            <div class="mb-3">
+                <input type="email" formControlName="email"name="email" placeholder="Enter Your Email" class="form-control" required>
+            </div>
+            @if(loginForm.get("email")?.errors &&loginForm.get('email')?.touched){
+                <div class="mb-2 text-danger">*invalid email</div>
+            }
+            <div class="mb-3">
+                <input type="password" formControlName="password" name="password" placeholder="Enter Your Password" class="form-control" required>
+            </div>
+            @if(loginForm.get("password")?.errors && loginForm.get('password')?.touched){
+                <div class="mb-2 text-danger">*invalid password</div>
+            }
+            <div class="d-grid">
+                <button type="submit" class="btn btn-success">Login</button>
+            </div>
+        </form>
+    </div>
+</div>

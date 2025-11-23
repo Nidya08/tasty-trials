@@ -1,0 +1,36 @@
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-lg-2 text-light bg-success d-flex flex-column p-3 shadow" style="min-height: 100vh;">
+            <h5 class="text-light text-center fw-bolder mb-4"><i class="fa-solid fa-graduation-cap"></i> T-T-Admin</h5>
+            <a routerLink="/admin" style="text-decoration: none;" class="sidebar-link text-warning fw-bolder mb-4">Dashboard</a>
+            <a routerLink="/admin/recipe/add" style="text-decoration: none;" class="sidebar-link text-warning fw-bolder mb-4">Manage Recipe</a>
+            <a routerLink="/admin/all-recipes" style="text-decoration: none;" class="sidebar-link text-warning fw-bolder mb-4">Recipe-List</a>
+            <a routerLink="/admin/all-requests" style="text-decoration: none;" class="sidebar-link text-warning fw-bolder mb-4">Request</a>
+            <a routerLink="/admin/all-downloads" style="text-decoration: none;" class="sidebar-link text-warning fw-bolder mb-4">Downloads</a>
+            <a routerLink="/admin/all-users" style="text-decoration: none;" class="sidebar-link text-warning fw-bolder mb-4">Users</a>
+            <button (click)="logout()" class="btn btn-warning mb-4">Logout</button>
+        </div>
+        
+        <div class="col p-5">
+            <h1 class="text-center text-success fw-bolder">All-Users List</h1>
+            <table class="table shadow my-5">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Name</th>
+                        <th>Email</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @for(user of allUsers; track $index; let i=$index){
+                        <tr>
+                            <td>{{i+1}}</td>
+                            <td>{{user.username}}</td>
+                            <td>{{user.email}}</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
